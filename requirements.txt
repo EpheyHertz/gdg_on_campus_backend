@@ -1,0 +1,11 @@
+# FastAPI - Modern web framework for building APIs
+fastapi[standard]
+
+# Uvicorn - ASGI server to run FastAPI applications
+# uvicorn[standard]==0.24.0
+
+# Requests - HTTP library for making requests to external APIs
+requests==2.31.0
+
+# Pydantic - Data validation using Python type annotations (comes with FastAPI)
+pydantic==2.5.0
