@@ -8,9 +8,11 @@ Author: GDG Campus Workshop
 Purpose: Teaching REST API fundamentals with FastAPI
 """
 
+# from os import sync
+import os 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routers import tasks, external
+from routers import tasks, external,auth
 
 # Create the FastAPI application instance
 app = FastAPI(
@@ -44,6 +46,7 @@ app.add_middleware(
 )
 
 # Include routers - this connects our endpoint modules to the main app
+app.include_router(auth.router)
 app.include_router(tasks.router)      # Adds all /tasks endpoints
 app.include_router(external.router)   # Adds all /external endpoints
 
@@ -81,6 +84,27 @@ async def health_check():
         "message": "API is running successfully"
     }
 
+def calculate_sum(a: int, b: int) -> int:
+    """
+    **Utility function to calculate sum**
+    
+    A simple synchronous function that adds two integers.
+    This demonstrates that FastAPI can handle both async and sync functions.
+    """
+    return a + b
+
+app.get("/sync-example", tags=["Examples"])
+async def sync_endpoint():
+    """
+    **Synchronous endpoint example**
+    
+    Demonstrates a synchronous function in FastAPI.
+    """
+    sum= await calculate_sum(5, 10)
+
+    return {
+        "message": f"Hello the sum is {sum}"
+    }
 
 # This block runs when you execute this file directly (not when imported)
 if __name__ == "__main__":

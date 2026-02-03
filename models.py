@@ -5,10 +5,33 @@ Pydantic models define the structure and validation rules for our data.
 They automatically validate incoming data and generate JSON schemas for documentation.
 """
 
+from ast import pattern
 from pydantic import BaseModel, Field
 from typing import Optional
 
+class User(BaseModel):
+    """
+    Main User model representing a user in the system.
+    
+    Attributes:
+        id: Unique identifier for the user (auto-generated)
+        username: The user's login name
+        email: The user's email address
+        full_name: The user's full name
+    """
+    id: int = Field(..., description="Unique identifier for the user")
+    username: str = Field(..., min_length=3, max_length=50, description="Username for login")
+    email: str = Field(..., pattern=r'^\S+@\S+\.\S+$', description="User's email address")
+    full_name: Optional[str] = Field(None, max_length=100, description="Full name of the user")
 
+    class Config:
+        # Example data shown in API documentation
+        json_schema_extra = {
+            "example": {
+                "id": 1,
+                "username": "johndoe",
+                "email": "johndoe@gmail.com"
+            }}
 class Task(BaseModel):
     """
     Main Task model representing a to-do item.
